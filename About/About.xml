@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+<packageId>Neeneko.ReviaTails</packageId>
+  <!-- content goes here -->
+<name>Princess Story - Revia Tails</name>
+<author>Neeneko</author>
+<description>Support for Princess's story.</description>
+<supportedVersions>
+  <li>1.6</li>
+</supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>FS.ReviaRaceBiotech</packageId>
+      <displayName>Revia Race - biotech</displayName>
+	  <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2893157989</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+	<li>FS.ReviaRaceBiotech</li>
+  </loadAfter>
+</ModMetaData>

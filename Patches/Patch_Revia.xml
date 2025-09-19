@@ -1,0 +1,8 @@
+<Patch>
+<Operation Class="PatchOperationReplace">
+<xpath>Defs/GeneDef[defName[contains(text(), 'ReviaTail')]]/geneClass</xpath>
+<value>
+<geneClass>PrincessStory.Gene_ReviaOverrideTail</geneClass>
+</value>
+</Operation>
+</Patch>
