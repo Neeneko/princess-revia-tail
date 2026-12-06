@@ -1,0 +1,14 @@
+<Patch>
+<Operation Class="PatchOperationAdd">
+<xpath>Defs/AlienRace.ThingDef_AlienRace[defName[contains(text(), 'Kurin')]]/alienRace/raceRestriction/whiteXenotypeList</xpath>
+<value>
+<li>Kurin-Tailbinder</li>
+</value>
+</Operation>
+<Operation Class="PatchOperationAdd">
+<xpath>Defs/GeneDef[defName[contains(text(), 'BTEMy_MultiFoxTail')]]</xpath>
+<value>
+<geneClass>PrincessStory.Gene_TailbinderOverrideTail</geneClass>
+</value>
+</Operation>
+</Patch>

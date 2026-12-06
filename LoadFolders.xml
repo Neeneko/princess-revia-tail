@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <loadFolders>
-  <v1.5>
+  <v1.6>
     <li>/</li>
 	<li IfModActive="MoManaCha.Hoomancute">Hoomancute</li>
 	<li IfModActive="LanYv.HoomanCuteReborn">Hoomancute</li>
 	<li IfModActive="Nals.CompatibleBody2">NLCompatibleBody2</li>
-  </v1.5>
+  </v1.6>
 </loadFolders>

@@ -1,4 +1,10 @@
 <Patch>
+<Operation Class="PatchOperationAdd">
+<xpath>Defs/AlienRace.ThingDef_AlienRace[defName[contains(text(), 'Kurin')]]/alienRace/raceRestriction/whiteXenotypeList</xpath>
+<value>
+<li>Kurin-Revia</li>
+</value>
+</Operation>
 <Operation Class="PatchOperationReplace">
 <xpath>Defs/GeneDef[defName[contains(text(), 'ReviaTail')]]/geneClass</xpath>
 <value>

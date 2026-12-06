@@ -1,0 +1,5 @@
+<Patch>
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="Yuran_Race"]/alienRace/raceRestriction/blackGeneTags/li[text()="Tail"]</xpath>
+	</Operation>
+</Patch>

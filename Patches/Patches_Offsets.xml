@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+
+
+    <!-- tail patches start here -->
+
+    <!-- My take at a fallback to try to get all tails to be somewhat closer to the body.
+        It's the best I can do considering there's no standard for tails as there is for other parts as apparel or heads. -->
+<!--
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]/renderNodeProperties</xpath>
+		<nomatch Class="PatchOperationAdd">
+		<xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]</xpath>
+		<value>
+			<myrk />
+		</value>
+		</nomatch>
+	</Operation>
+-->
+
+
+
+
+
+
+<!--
+   <Operation Class="PatchOperationConditional">
+        <xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]</xpath>
+		<match Class="PatchOperationAdd">
+		<xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]</xpath>
+		<value>
+			<renderNodeProperties>
+				<li>
+					<drawData>
+					</drawData>
+				</li>
+			</renderNodeProperties>
+		</value>
+		</match>
+	</Operation>
+-->
+<!--
+   <Operation Class="PatchOperationConditional">
+        <xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]/renderNodeProperties</xpath>
+		<nomatch Class="PatchOperationAdd">
+		<xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]</xpath>
+		<value>
+			<myrk />
+		</value>
+		</nomatch>
+	</Operation>
+
+
+
+   <Operation Class="PatchOperationConditional">
+        <xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]/myrk</xpath>
+		<nomatch Class="PatchOperationAdd">
+		<xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]</xpath>
+		<value>
+			<myrkbar />
+		</value>
+		</nomatch>
+	</Operation>
+-->
+
+
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]/renderNodeProperties/li/drawData</xpath>
+        <match Class="PatchOperationReplace">
+            <xpath>Defs/GeneDef[defName[contains(text(), 'Tail') or contains(text(),'tail')]]/renderNodeProperties/li/drawData</xpath>
+            <value>
+                <drawData>
+                    <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+                    <defaultData>
+                        <layer>-2</layer>
+                    </defaultData>
+                    <dataNorth>
+                        <offset>(0.1, .25, -0.15)</offset>
+                        <layer>90</layer>
+                    </dataNorth>
+                    <dataSouth>
+                        <offset>(0.0, 0, -0.15)</offset>
+                    </dataSouth>
+                    <dataEast>
+                        <offset>(-0.42, 0, -0.25)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0.42, 0, -0.15)</offset>
+                    </dataWest>
+                </drawData>
+            </value>
+        </match>
+    </Operation>
+
+   
+    <Operation Class="PatchOperationReplace">
+            <xpath>Defs/GeneDef[defName[contains(text(), 'rjw_genes_succubus_tail')]]/renderNodeProperties/li/drawData</xpath>
+            <value>
+                <drawData>
+                    <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+                    <defaultData>
+                        <layer>-2</layer>
+                    </defaultData>
+                    <dataNorth>
+                        <offset>(0.0, 0, -0.15)</offset>
+                        <layer>91</layer>
+                    </dataNorth>
+                    <dataSouth>
+                        <offset>(0.0, 0, -0.15)</offset>
+                    </dataSouth>
+                    <dataEast>
+                        <offset>(-0.10, 0, -0.15)</offset>
+                    </dataEast>
+                    <dataWest>
+                        <offset>(0.10, 0, -0.15)</offset>
+                    </dataWest>
+                </drawData>
+            </value>
+    </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/HediffDef[
+defName="ReviaRaceSoulreapTier1"or
+ 
+defName="ReviaRaceSoulreapTier2"or
+ 
+defName="ReviaRaceSoulreapTier3"or
+ 
+defName="ReviaRaceSoulreapTier4"or
+ 
+defName="ReviaRaceSoulreapTier5"or
+ 
+defName="ReviaRaceSoulreapTier6"or
+ 
+defName="ReviaRaceSoulreapTier7"or
+ 
+defName="ReviaRaceSoulreapTier8"or
+ 
+defName="ReviaRaceSoulreapTier9"]/renderNodeProperties/li/drawData</xpath>
+    <value>					
+	<drawData>
+						<scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+						<defaultData>
+							<layer>-10</layer>
+						</defaultData>
+						<dataNorth>
+							<offset>(-0.02, 0.03, -0.29)</offset>
+						</dataNorth>
+						<dataSouth>
+							<offset>(-0.05, 0, -0.29)</offset>
+						</dataSouth>
+						<dataEast>
+							<offset>(-0.10, 0, -0.25)</offset>
+						</dataEast>
+						<dataWest>
+							<offset>(0.10, 0, -0.25)</offset>
+						</dataWest>
+	</drawData>
+	</value>
+  </Operation>
+
+<!--
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/GeneDef[defName="Tail_Furry"]/renderNodeProperties/li/drawData</xpath>
+        <value>
+            <drawData>
+                <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+                <defaultData>
+                    <layer>-2</layer>
+                </defaultData>
+                <dataNorth>
+                    <offset>(0.0, 0, -0.25)</offset>
+                    <layer>90</layer>
+                </dataNorth>
+                <dataSouth>
+                    <offset>(0.0, 0, -0.25)</offset>
+                </dataSouth>
+                <dataEast>
+                    <offset>(-0.42, 0, -0.25)</offset>
+                </dataEast>
+                <dataWest>
+                    <offset>(0.42, 0, -0.25)</offset>
+                </dataWest>
+            </drawData>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/GeneDef[defName="Tail_Smooth"]/renderNodeProperties/li/drawData</xpath>
+        <value>
+            <drawData>
+                <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+                <defaultData>
+                    <layer>-2</layer>
+                </defaultData>
+                <dataNorth>
+                    <offset>(0.0, 0, -0.1)</offset>
+                    <layer>90</layer>
+                </dataNorth>
+                <dataSouth>
+                    <offset>(0.0, 0, -0.1)</offset>
+                </dataSouth>
+                <dataEast>
+                    <offset>(-0.42, 0, -0.1)</offset>
+                </dataEast>
+                <dataWest>
+                    <offset>(0.42, 0, -0.1)</offset>
+                </dataWest>
+            </drawData>
+        </value>
+    </Operation>
+-->
+
+
+</Patch>

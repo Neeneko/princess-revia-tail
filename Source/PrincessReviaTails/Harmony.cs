@@ -56,7 +56,7 @@ namespace PrincessStory
         static HarmonyPatches()
         {
             var harmony = new Harmony("Princess.ReviaTails");
-            Verse.Log.Warning("[MYRK]\tTailPatch Setup");
+            Verse.Log.Warning("[MYRK]\tPrincess.ReviaTails Setup");
             //var foo = typeof(HealthCardUtility).GetMethod("VisibleHediffs", BindingFlags.NonPublic | BindingFlags.Static);
             //Verse.Log.Warning("[MYRK] Method : " + foo);
             showAllHediffs = typeof(HealthCardUtility).GetField("showAllHediffs", BindingFlags.NonPublic | BindingFlags.Static);
@@ -107,19 +107,42 @@ namespace PrincessStory
     }
 
 
+    public class Gene_TailbinderOverrideTail : Gene
+    {
+        public override void PostAdd()
+        {
+            Verse.Log.Warning("[MYRK] Gene_TailbinderOverrideTail.PostAdd");
+            base.PostAdd();
+            if (!pawn.kindDef.race.defName.ToUpper().Contains("SNAKE"))
+            
+                foreach (BodyPartRecord record in pawn.RaceProps.body.AllParts)
+                {
+                    Verse.Log.Warning("[MYRK] [" + record.Label + "]");
+                    if (record.Label.ToUpper().Contains("TAIL") && !record.Label.ToUpper().Contains("REVIA"))
+                    {
+                        Verse.Log.Warning("[MYRK]\t[" + record.Label + "]");
+                        Hediff hediff = pawn.health.AddHediff(ReviaTailsDefs.Hediff_HiddenPart, record);
+                        hediff.Severity = 1;
+                        Verse.Log.Warning("[MYRK]\tHediff [" + hediff + "] Visible [" + hediff.Visible + "]");
+
+
+                    }
+                }
+            }
+        }
 
     public class Gene_ReviaOverrideTail : ReviaTailGene
     {
         public override void PostAdd()
         {
-            Verse.Log.Warning("[MYRK] PostAdd");
+            Verse.Log.Warning("[MYRK] Gene_ReviaOverrideTail.PostAdd");
             base.PostAdd();
             if (!pawn.kindDef.race.defName.ToUpper().Contains("SNAKE"))
             {
                // var toRemove = new List<BodyPartRecord> { };
                 foreach (BodyPartRecord record in pawn.RaceProps.body.AllParts)
                 {
-                    //Verse.Log.Warning("[MYRK] [" + record.Label + "]");
+                    Verse.Log.Warning("[MYRK] [" + record.Label + "]");
                     if (record.Label.ToUpper().Contains("TAIL") && !record.Label.ToUpper().Contains("REVIA"))
                     {
                         Verse.Log.Warning("[MYRK]\t[" + record.Label + "]");
